@@ -11,4 +11,13 @@ export const testUsers = {
         username : 'locked_out_user',
         password : 'secret_sauce'
     },
+    sqlInjectionUser : {
+        username : `admin' OR '1'= '1`,
+        password : "secret_sauce"
+    },
+    performanceGlitchUser :{
+        username : 'performance_glitch_user',
+        password : 'secret_sauce',
+    }
+
 };
