@@ -40,7 +40,14 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'],
+        //below 4 lines of code to slowdown the chromium browser 
+        // execution when runs in headed mode. just for testing purpose
+       // trace: 'on-first-retry',
+   // launchOptions: {
+        //slowMo: process.env.HEADED ? 1000 : 0,
+   // }
+       },
       testIgnore: '**/*.api.spec.ts',
     },
 

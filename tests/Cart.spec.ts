@@ -23,6 +23,32 @@ test('Verify Cart page', async({page})=>{
     await expect(cartPg.CartItmNames).toHaveText(['Sauce Labs Backpack']);
 });
 
+test('verify adding multiple items to cart', async({page})=>{
+    const cartPg = new CartPage(page);
+    const productPg = new ProductsPage(page);
+
+    await cartPg.ContinueShopping();
+    await productPg.addLightToCart();
+    await productPg.selectAddtoCart();
+
+    await expect(cartPg.CartItmNames).toHaveText(['Sauce Labs Backpack','Sauce Labs Bike Light']);
+
+});
+
+test ("Verify removing items from the cart page", async({page})=>{
+    const cartPg =new CartPage(page);
+    const productPg = new ProductsPage(page);
+
+    await cartPg.ContinueShopping();
+    await productPg.addLightToCart();
+    await productPg.selectAddtoCart();
+    await expect(cartPg.CartItmNames).toHaveText(['Sauce Labs Backpack','Sauce Labs Bike Light']);
+    
+    await cartPg.RemoveLightFromCart();
+    await expect(cartPg.CartItmNames).toHaveText(['Sauce Labs Bike Light']);
+
+});
+
 test('Verify proceed check out', async({page})=>{
     const cartPg = new CartPage(page);
 

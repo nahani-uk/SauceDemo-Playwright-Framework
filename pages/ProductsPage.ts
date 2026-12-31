@@ -6,6 +6,7 @@ readonly page: Page;
 
 readonly productPageTitle : Locator;
 readonly BagpackAddButton : Locator;
+readonly lightAddButton : Locator;
 readonly BagpackRemoveButton : Locator;
 readonly cartBadge : Locator;
 readonly linkCart :Locator;
@@ -13,11 +14,13 @@ readonly sortDropdown : Locator;
 readonly productNames : Locator;
 readonly productPrices : Locator;
 
+
 constructor(page: Page){
     this.page = page;
 
     this.productPageTitle = page.locator("span[data-test='title']")//*
     this.BagpackAddButton  = page.locator("[data-test='add-to-cart-sauce-labs-backpack']");
+    this.lightAddButton = page.locator("[data-test='add-to-cart-sauce-labs-bike-light']");
     this.BagpackRemoveButton = page.locator('#remove-sauce-labs-backpack');
     this.linkCart = page.locator(".shopping_cart_link");
     this.cartBadge =page.locator("span[data-test='shopping-cart-badge']"); //*
@@ -31,6 +34,10 @@ constructor(page: Page){
 
 async addBackpackToCart(){
     await this.BagpackAddButton.click();
+}
+
+async addLightToCart(){
+  await this.lightAddButton.click();   
 }
 
 async removeBagpackFromCart(){

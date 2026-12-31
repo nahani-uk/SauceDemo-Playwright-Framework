@@ -30,6 +30,15 @@ test.describe("All productpage tests", ()=>{
         await expect(productpage.cartBadge).toHaveCount(1);
     });
 
+    test("add multiple products to cart",async({page})=>{
+        const productPg = new ProductsPage(page);
+         
+        await productPg.addBackpackToCart();
+        await productPg.addLightToCart();
+
+        await expect(productPg.cartBadge).toHaveText('2');
+    });
+
     test("remove product from cart", async({page}) =>{
             const productPage = new ProductsPage(page);
 

@@ -7,6 +7,7 @@ export class CheckOutOverviewPage{
     readonly bagpackName : Locator;
     readonly paymentInfo :Locator;
     readonly finishButton: Locator;
+    readonly cancelButton: Locator;
 
 constructor(page: Page){
     this.page = page;
@@ -15,12 +16,17 @@ constructor(page: Page){
     this.bagpackName = page.locator('[data-test="inventory-item-name"]');
     this.paymentInfo = page.locator('[data-test="payment-info-value"]');
     this.finishButton = page.locator('[data-test="finish"]');
+    this.cancelButton = page.locator('[data-test="cancel"]');
 }
 
 
 
 async finishPayment(){
     await this.finishButton.click();
+}
+
+async cancelPayment(){
+    await this.cancelButton.click();
 }
 
 }
